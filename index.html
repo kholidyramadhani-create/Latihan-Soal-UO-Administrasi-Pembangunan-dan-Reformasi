@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal Administrasi Pembangunan - Universitas Terbuka</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+</head>
+<body>
+    <!-- Halaman Pembuka -->
+    <div id="start-screen" class="screen active">
+        <div class="start-container">
+            <div class="header">
+                <div class="logo">
+                    <div class="logo-circle">
+                        <span class="logo-text">UT</span>
+                    </div>
+                    <h1>Universitas Terbuka</h1>
+                </div>
+                <div class="subtitle">Sistem Pembelajaran Jarak Jauh</div>
+            </div>
+            
+            <div class="exam-info">
+                <h2>Latihan Soal Administrasi Pembangunan</h2>
+                <p class="author">by Khollidy</p>
+                
+                <div class="info-card">
+                    <h3>Informasi Ujian</h3>
+                    <ul>
+                        <li><strong>Jumlah Soal:</strong> 135 soal pilihan ganda</li>
+                        <li><strong>Waktu:</strong> 90 menit (5400 detik)</li>
+                        <li><strong>Model Ujian:</strong> Pilihan ganda (A, B, C, D)</li>
+                        <li><strong>Sistem Penilaian:</strong> Otomatis dengan pembahasan</li>
+                    </ul>
+                </div>
+                
+                <div class="settings">
+                    <h3>Pengaturan Ujian</h3>
+                    <div class="setting-option">
+                        <input type="checkbox" id="randomize" checked>
+                        <label for="randomize">Acak urutan soal</label>
+                    </div>
+                    <div class="setting-option">
+                        <input type="checkbox" id="show-timer" checked>
+                        <label for="show-timer">Tampilkan timer</label>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Petunjuk</h3>
+                    <ol>
+                        <li>Pilih satu jawaban yang paling tepat</li>
+                        <li>Navigasi soal bisa menggunakan tombol atau daftar soal</li>
+                        <li>Jawaban akan langsung diperiksa dan kunci ditampilkan</li>
+                        <li>Timer akan berjalan saat ujian dimulai</li>
+                        <li>Hasil ujian dapat dilihat setelah selesai atau waktu habis</li>
+                    </ol>
+                </div>
+                
+                <button id="start-exam" class="btn-start">Mulai Ujian</button>
+                
+                <div class="footer-note">
+                    <p>© 2023 Universitas Terbuka. Latihan ini untuk persiapan ujian mandiri.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Halaman Ujian -->
+    <div id="exam-screen" class="screen">
+        <div class="exam-header">
+            <div class="exam-title">
+                <h2>Latihan Soal Administrasi Pembangunan</h2>
+                <p>Universitas Terbuka</p>
+            </div>
+            
+            <div class="exam-controls">
+                <div class="timer-container">
+                    <div class="timer">
+                        <span class="timer-icon">⏱️</span>
+                        <span id="timer-display">90:00</span>
+                    </div>
+                    <div class="timer-label">Sisa Waktu</div>
+                </div>
+                
+                <div class="question-counter">
+                    <span id="current-question">1</span> / <span id="total-questions">135</span>
+                </div>
+                
+                <button id="end-exam" class="btn-end">Selesai Ujian</button>
+            </div>
+        </div>
+        
+        <div class="exam-body">
+            <div class="question-container">
+                <div class="question-header">
+                    <h3 id="question-number">Soal Nomor 1</h3>
+                    <div class="question-status" id="question-status">Belum dijawab</div>
+                </div>
+                
+                <div class="question-text" id="question-text">
+                    Memuat soal...
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- Opsi akan dimuat via JavaScript -->
+                </div>
+                
+                <div class="answer-feedback" id="answer-feedback">
+                    <!-- Feedback akan muncul setelah menjawab -->
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button id="prev-btn" class="btn-nav">← Soal Sebelumnya</button>
+                    <button id="next-btn" class="btn-nav">Soal Berikutnya →</button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Navigasi Soal</h3>
+                    <div class="question-grid" id="question-grid">
+                        <!-- Grid nomor soal akan diisi JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Status Jawaban</h3>
+                    <div class="status-summary">
+                        <div class="status-item">
+                            <span class="status-color not-answered"></span>
+                            <span>Belum dijawab</span>
+                            <span id="count-not-answered">135</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-color answered"></span>
+                            <span>Sudah dijawab</span>
+                            <span id="count-answered">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-color correct"></span>
+                            <span>Benar</span>
+                            <span id="count-correct">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-color wrong"></span>
+                            <span>Salah</span>
+                            <span id="count-wrong">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Lompat ke Soal</h3>
+                    <div class="jump-to">
+                        <input type="number" id="jump-input" min="1" max="135" placeholder="Nomor soal">
+                        <button id="jump-btn">Lompat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Halaman Hasil -->
+    <div id="result-screen" class="screen">
+        <div class="result-container">
+            <div class="result-header">
+                <h2>Hasil Ujian</h2>
+                <p>Latihan Soal Administrasi Pembangunan - Universitas Terbuka</p>
+            </div>
+            
+            <div class="score-card">
+                <div class="score-circle">
+                    <div class="score-value" id="final-score">0</div>
+                    <div class="score-label">Nilai</div>
+                </div>
+                
+                <div class="score-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Jumlah Soal:</span>
+                        <span class="detail-value" id="detail-total">135</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Dijawab:</span>
+                        <span class="detail-value" id="detail-answered">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Tidak Dijawab:</span>
+                        <span class="detail-value" id="detail-not-answered">135</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Jawaban Benar:</span>
+                        <span class="detail-value" id="detail-correct">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Jawaban Salah:</span>
+                        <span class="detail-value" id="detail-wrong">0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Waktu Tersisa:</span>
+                        <span class="detail-value" id="detail-time-left">90:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-actions">
+                <button id="review-exam" class="btn-review">Tinjau Jawaban</button>
+                <button id="restart-exam" class="btn-restart">Ulangi Ujian</button>
+                <button id="back-to-start" class="btn-back">Kembali ke Awal</button>
+            </div>
+            
+            <div class="answers-summary">
+                <h3>Ringkasan Jawaban</h3>
+                <div class="summary-grid" id="summary-grid">
+                    <!-- Ringkasan jawaban akan diisi JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
